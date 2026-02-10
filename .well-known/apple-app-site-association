@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "HU92957V53.com.shibaproject.sender",
+        "paths": ["/auth/callback"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sender — Email Verified</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #fafafa;
+      color: #171717;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px 32px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .icon { font-size: 48px; margin-bottom: 16px; }
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    p { font-size: 15px; color: #6b7280; line-height: 1.5; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      background: #6155F5;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 12px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #4f46e5; }
+    .hint {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">&#10003;</div>
+    <h1>Email Verified</h1>
+    <p>Your email has been confirmed. Tap the button below to open Sender and start climbing.</p>
+    <a id="open-app" class="btn" href="#">Open Sender</a>
+    <p class="hint" id="hint" style="display:none;">
+      If the app didn't open, make sure Sender is installed on your device.
+    </p>
+  </div>
+
+  <script>
+    // Try to open the app via Universal Link (same page URL with hash)
+    // If that fails, fall back to custom scheme
+    (function() {
+      var hash = window.location.hash;
+      var appUrl = 'sender://auth/callback' + hash;
+      var btn = document.getElementById('open-app');
+      var hint = document.getElementById('hint');
+
+      btn.href = appUrl;
+
+      // Auto-attempt to open the app on page load
+      // Universal Links should have already intercepted, so this is the fallback path
+      var timeout = setTimeout(function() {
+        hint.style.display = 'block';
+      }, 2500);
+
+      // If the page becomes hidden (app opened), clear the timeout
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden) clearTimeout(timeout);
+      });
+
+      window.location.href = appUrl;
+    })();
+  </script>
+</body>
+</html>
